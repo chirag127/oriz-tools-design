@@ -86,7 +86,7 @@ export function FontPairs() {
           {copied === 'css' ? 'Copied' : 'Copy CSS'}
         </Button>
       </div>
-      <pre className="overflow-x-auto rounded-md border bg-muted p-3 font-mono text-xs">{css}</pre>
+      <pre role="region" aria-label="CSS for this font pair" tabIndex={0} className="overflow-x-auto rounded-md border bg-muted p-3 font-mono text-xs">{css}</pre>
     </div>
   );
 }
