@@ -1,0 +1,39 @@
+---
+import { Card, CardContent, CardDescription, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import Layout from '~/layouts/Layout.astro';
+import { BASE, TOOLS, hrefOf } from '~/lib/tools';
+
+const breadcrumbs = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Design', href: `${BASE}/` },
+];
+---
+
+<Layout
+  title="Free design tools: color, palette, gradient, contrast, fonts | Oriz"
+  description="Free online design tools: color picker, palette and gradient makers, contrast checker, color-blind preview, type scale, font pairs and an AI brand kit. They run in your browser."
+  breadcrumbs={breadcrumbs}
+>
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Design tools</h1>
+    <p class="text-lg text-muted-foreground">
+      Nine free tools for color, type and brand work. Everything runs in your browser and nothing is uploaded.
+    </p>
+  </div>
+  <ul class="mt-6 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]">
+    {
+      TOOLS.map((t) => (
+        <li>
+          <a href={hrefOf(t.id)} class="block h-full">
+            <Card size="sm" className="h-full hover:bg-muted">
+              <CardContent>
+                <CardTitle className="text-lg font-semibold">{t.name}</CardTitle>
+                <CardDescription>{t.tagline}</CardDescription>
+              </CardContent>
+            </Card>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

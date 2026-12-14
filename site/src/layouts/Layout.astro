@@ -1,0 +1,44 @@
+---
+import '~/styles/global.css';
+import '~/styles/studio.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import { BASE, TOOLS, hrefOf } from '~/lib/tools';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>[];
+  breadcrumbs?: { label: string; href: string }[];
+}
+const { title, description, jsonLd = [], breadcrumbs = [] } = Astro.props;
+const tools = TOOLS.map((t) => ({ label: t.name, href: hrefOf(t.id) }));
+const nav = [{ label: 'All design tools', href: `${BASE}/` }];
+---
+
+<Base title={title} description={description} siteName="Oriz Design Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <link rel="icon" href={`${BASE}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${BASE}/icons/icon-192.png`} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+  </Fragment>
+  <Header slot="header" name="Oriz Design Tools" homeHref={`${BASE}/`} badge="DSN" section="Design" nav={nav} tools={tools} />
+  <Sidebar slot="sidebar" items={tools} label="Design tools" />
+  <slot />
+  <Footer
+    slot="footer"
+    name="Oriz Design Tools"
+    blurb="Free design tools. Everything runs in your browser."
+    sectionTitle="Design"
+    links={nav}
+    toolsTitle="Tools"
+    tools={tools}
+    more={[{ label: 'Source', href: 'https://github.com/chirag127/oriz-tools-design' }]}
+    credit="100% client-side."
+  />
+</Base>

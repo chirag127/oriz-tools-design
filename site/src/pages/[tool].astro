@@ -1,0 +1,60 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import { BrandKit } from '~/components/BrandKit';
+import { ColorBlind } from '~/components/ColorBlind';
+import { ContrastChecker } from '~/components/ContrastChecker';
+import { ExtractPalette } from '~/components/ExtractPalette';
+import { FontPairs } from '~/components/FontPairs';
+import { GradientGen } from '~/components/GradientGen';
+import { PaletteGen } from '~/components/PaletteGen';
+import { PickerConvert } from '~/components/PickerConvert';
+import { TypeScale } from '~/components/TypeScale';
+import Layout from '~/layouts/Layout.astro';
+import { BASE, SITE, TOOLS, hrefOf, relatedOf, toolById } from '~/lib/tools';
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { tool: t.id } }));
+}
+
+const tool = toolById(Astro.params.tool as string)!;
+const id = tool.id;
+const url = `${SITE}${hrefOf(tool.id)}`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+const breadcrumbs = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Design', href: `${BASE}/` },
+  { label: tool.name, href: hrefOf(tool.id) },
+];
+---
+
+<Layout title={`${tool.title} | Oriz`} description={tool.description} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <ToolPage
+    name={tool.name}
+    tagline={tool.tagline}
+    privacyNote={tool.privacyNote}
+    steps={tool.steps}
+    faqs={tool.faqs}
+    related={relatedOf(tool)}
+  >
+    {id === 'color' && <PickerConvert client:load />}
+    {id === 'palette' && <PaletteGen client:load />}
+    {id === 'image-palette' && <ExtractPalette client:load />}
+    {id === 'gradient' && <GradientGen client:load />}
+    {id === 'contrast' && <ContrastChecker client:load />}
+    {id === 'color-blind' && <ColorBlind client:load />}
+    {id === 'type-scale' && <TypeScale client:load />}
+    {id === 'font-pairs' && <FontPairs client:load />}
+    {id === 'brand-kit' && <BrandKit client:load />}
+  </ToolPage>
+</Layout>

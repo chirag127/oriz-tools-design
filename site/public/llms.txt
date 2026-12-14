@@ -1,0 +1,13 @@
+# Oriz Design Tools
+
+> Free design tools at https://oriz.in/tools/design/ that run in your browser. Nothing is uploaded.
+
+- Color picker and converter: /tools/design/color/
+- Palette generator: /tools/design/palette/
+- Palette from image: /tools/design/image-palette/
+- Gradient maker: /tools/design/gradient/
+- Contrast checker: /tools/design/contrast/
+- Color-blind preview: /tools/design/color-blind/
+- Type scale: /tools/design/type-scale/
+- Font pairs: /tools/design/font-pairs/
+- Brand kit (AI): /tools/design/brand-kit/
