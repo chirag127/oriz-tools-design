@@ -6,4 +6,4 @@ Tools: color, palette, image-palette, gradient, contrast, color-blind, type-scal
 
 ## Commands
 
-Run inside `site/`: `pnpm install`, `pnpm test`, `pnpm build`. Kit packages are linked from `../../../../oriz-kit/packages`.
+Run inside `site/`: `pnpm install`, `pnpm test`, `pnpm build`. Kit packages are linked from `../../../../oriz-misc/subs/oriz-kit/packages`.
