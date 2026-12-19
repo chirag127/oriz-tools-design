@@ -2,6 +2,10 @@
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
 import { BrandKit } from '~/components/BrandKit';
 import { ColorBlind } from '~/components/ColorBlind';
+import { ColorScale } from '~/components/ColorScale';
+import { FaviconGen } from '~/components/FaviconGen';
+import { RadiusGen } from '~/components/RadiusGen';
+import { ShadowGen } from '~/components/ShadowGen';
 import { ContrastChecker } from '~/components/ContrastChecker';
 import { ExtractPalette } from '~/components/ExtractPalette';
 import { FontPairs } from '~/components/FontPairs';
@@ -56,5 +60,9 @@ const breadcrumbs = [
     {id === 'type-scale' && <TypeScale client:load />}
     {id === 'font-pairs' && <FontPairs client:load />}
     {id === 'brand-kit' && <BrandKit client:load />}
+    {id === 'color-scale' && <ColorScale client:load />}
+    {id === 'shadow' && <ShadowGen client:load />}
+    {id === 'radius' && <RadiusGen client:load />}
+    {id === 'favicon' && <FaviconGen client:load />}
   </ToolPage>
 </Layout>

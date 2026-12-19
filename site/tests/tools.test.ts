@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS, hrefOf, relatedOf, toolById } from '../src/lib/tools'
 
-const PLAN = ['color', 'palette', 'image-palette', 'gradient', 'contrast', 'color-blind', 'type-scale', 'font-pairs', 'brand-kit']
+const PLAN = ['color', 'palette', 'image-palette', 'gradient', 'contrast', 'color-blind', 'type-scale', 'font-pairs', 'brand-kit', 'color-scale', 'shadow', 'radius', 'favicon']
 
 describe('tool registry', () => {
   it('matches the plan', () => {

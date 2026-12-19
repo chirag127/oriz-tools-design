@@ -307,6 +307,117 @@ export const TOOLS: readonly ToolMeta[] = [
     privacyNote:
       'The description you type is sent to a free third party AI provider. Colors you paste stay on your device.',
   },
+  {
+    id: 'color-scale',
+    name: 'Color scale',
+    tagline: 'Turn one color into an 11 step scale from 50 to 950, with contrast and tokens.',
+    title: 'Color scale generator: 50 to 950 shades for Tailwind and CSS',
+    description:
+      'Make an 11 step color scale from one base color in oklch. Check contrast on white and black, then copy Tailwind v4, CSS or JSON tokens.',
+    steps: [
+      { title: 'Pick a base', text: 'Type or pick the brand color you want to build on.' },
+      { title: 'Name the token', text: 'Give the scale a token name, such as brand or primary.' },
+      { title: 'Copy tokens', text: 'Choose Tailwind v4, CSS or JSON and copy the result.' },
+    ],
+    faqs: [
+      {
+        question: 'How are the steps made?',
+        answer: 'Each step keeps the hue of your color and uses a fixed oklch lightness. Chroma is reduced at the lightest and darkest steps.',
+      },
+      {
+        question: 'Why 50 to 950?',
+        answer: 'It matches the step names Tailwind CSS uses for its default colors.',
+      },
+      {
+        question: 'What do AA and AAA mean in the table?',
+        answer: 'The step reaches the WCAG 2.1 contrast of 4.5 to 1 (AA) or 7 to 1 (AAA) for normal text on that background.',
+      },
+      { question: 'Is my color sent anywhere?', answer: 'No. Everything runs in your browser.' },
+    ],
+    related: ['palette', 'contrast', 'color', 'brand-kit'],
+  },
+  {
+    id: 'shadow',
+    name: 'Box shadow generator',
+    tagline: 'Build smooth layered box shadows and copy the CSS.',
+    title: 'Box shadow generator: smooth layered CSS shadows',
+    description:
+      'Create soft, layered CSS box shadows. Start from a smooth preset, edit each layer, preview on light or dark, and copy the CSS.',
+    steps: [
+      { title: 'Set the preset', text: 'Choose the layer count, distance, strength and tint.' },
+      { title: 'Fine tune', text: 'Edit any layer offset, blur, spread, opacity or inset.' },
+      { title: 'Copy the CSS', text: 'Copy the box-shadow declaration.' },
+    ],
+    faqs: [
+      {
+        question: 'Why use many layers?',
+        answer: 'Stacked layers with growing blur fade out gently, which looks more natural than one hard shadow.',
+      },
+      { question: 'What does inset do?', answer: 'An inset shadow is drawn inside the box instead of outside.' },
+      {
+        question: 'Which browsers support it?',
+        answer: 'Multiple box-shadow layers and the space-separated rgb() syntax work in all current browsers.',
+      },
+      { question: 'Is anything stored?', answer: 'No. The settings stay in the page.' },
+    ],
+    related: ['radius', 'gradient', 'color', 'palette'],
+  },
+  {
+    id: 'radius',
+    name: 'Border radius generator',
+    tagline: 'Shape corners or organic blobs and copy the shortest border-radius CSS.',
+    title: 'Border radius generator: corners and blob shapes',
+    description:
+      'Set each corner radius in px, rem or percent, or make an organic blob with the 8 value syntax. Copy the shortest border-radius CSS.',
+    steps: [
+      { title: 'Choose a mode', text: 'Pick corners for normal rounding, or blob for organic shapes.' },
+      { title: 'Adjust', text: 'Move the sliders. Link the corners to change all four at once.' },
+      { title: 'Copy the CSS', text: 'Copy the border-radius declaration.' },
+    ],
+    faqs: [
+      {
+        question: 'What is the 8 value syntax?',
+        answer: 'Values before the slash set horizontal radii and values after it set vertical radii, which makes elliptical corners.',
+      },
+      {
+        question: 'Why is the output so short?',
+        answer: 'The tool uses the shortest shorthand that gives the same result, such as one value when all corners match.',
+      },
+      { question: 'Which unit should I use?', answer: 'Px or rem for fixed corners. Percent scales with the box size.' },
+      { question: 'Is anything stored?', answer: 'No. The settings stay in the page.' },
+    ],
+    related: ['shadow', 'gradient', 'favicon', 'color'],
+  },
+  {
+    id: 'favicon',
+    name: 'Favicon maker',
+    tagline: 'Make a favicon from letters, emoji or an image, and download ICO, PNG and manifest files.',
+    title: 'Favicon maker: ICO, PNG and web manifest',
+    description:
+      'Create a favicon from text or an image. Download favicon.ico, PNGs from 16 to 512 px, an Apple touch icon and a web manifest. Nothing is uploaded.',
+    steps: [
+      { title: 'Design the icon', text: 'Type letters or an emoji, set colors and shape, or pick an image.' },
+      { title: 'Download', text: 'Download the ICO, PNG and manifest files.' },
+      { title: 'Add the tags', text: 'Copy the head tags into your HTML and put the files in your site root.' },
+    ],
+    faqs: [
+      {
+        question: 'Which files do I get?',
+        answer: 'favicon.ico with 16, 32 and 48 px images, PNGs at 16, 32, 48, 192 and 512 px, apple-touch-icon.png at 180 px and site.webmanifest.',
+      },
+      { question: 'Is my image uploaded?', answer: 'No. The icon is drawn on a canvas in your browser.' },
+      {
+        question: 'Why does the ICO contain PNG data?',
+        answer: 'The ICO format allows PNG images inside, and current browsers and Windows read them.',
+      },
+      {
+        question: 'Why several downloads?',
+        answer: 'Each file downloads on its own. Your browser may ask once to allow multiple downloads.',
+      },
+    ],
+    related: ['radius', 'color', 'palette', 'brand-kit'],
+    privacyNote: 'Your image stays on your device. Nothing is uploaded.',
+  },
 ];
 
 export const hrefOf = (id: string): string => `${BASE}/${id}/`;
